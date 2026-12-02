@@ -1,0 +1,14 @@
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+const html = readFileSync('site/index.html','utf8');
+const pkg=JSON.parse(readFileSync('package.json','utf8'));
+assert.equal(Object.keys(pkg.dependencies||{}).length,0);
+assert.equal(Object.keys(pkg.devDependencies||{}).length,0);
+assert(readFileSync('content.json').equals(readFileSync('astro-source/src/content/content.json')),'Original source JSON differs');
+for(const id of ['about','history','vision','committee','festival','join'])assert(html.includes(`id="${id}"`));
+assert(html.includes('Demo content — fictional organisation'));
+for(const match of html.matchAll(/(?:src|href)="(\/[^"#?]+)"/g))assert(existsSync(join('site',match[1])),`Missing ${match[1]}`);
+for(const m of html.matchAll(/(?:\/assets\/)[\w.-]+/g))assert(existsSync(join('site',m[0])),`Missing ${m[0]}`);
+assert.equal([...html.matchAll(/<h1[ >]/g)].length,1);
+console.log('Static checks passed: original JSON, content sections, assets, heading and dependency-free manifest.');

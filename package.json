@@ -1,0 +1,14 @@
+{
+  "name": "rantau-uk-final",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free static deployment of the Rantau UK fictional community website.",
+  "scripts": {
+    "dev": "node tools/serve.mjs site",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs dist",
+    "check": "node tools/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

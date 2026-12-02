@@ -1,0 +1,81 @@
+---
+import L from './L.astro';
+import Img from './Img.astro';
+import { content, ms, u } from '../lib/i18n';
+import uk from '../data/ukmap.json';
+const a = content.about;
+const keys = ['london', 'midlands', 'northwest', 'yorkshire', 'scotland', 'wales', 'southwest'];
+const nudge: Record<string, [number, number]> = { northwest: [-9, 6], yorkshire: [9, -4] };
+const pt = (k: string) => { const p = (uk.pts as Record<string, number[]>)[k]; const n = nudge[k] ?? [0, 0]; return [p[0] + n[0], p[1] + n[1]]; };
+---
+<section id="about" class="section about" aria-labelledby="about-h">
+  <div class="wrap grid">
+    <header class="intro">
+      <p class="kicker"><L k="about.kicker" /></p>
+      <h2 id="about-h"><L en="A place to belong." ms="Tempat kita bersama." /></h2>
+    </header>
+    <div class="story">
+      <p class="lede"><L en={a.name_meaning_en} ms={a.name_meaning_ms} /></p><p><L en={a.summary_en} ms={a.summary_ms} /></p>
+      <p><L en={a.description_en} ms={a.description_ms} /></p>
+      <p class="fullname"><strong>{a.name}</strong> · <L en={a.full_name_en} ms={a.full_name_ms} /> · <L en={a.based_in} ms="London, dengan cawangan di seluruh UK" /></p>
+      <figure class="photo"><Img name="community-01" alt="Malaysians gathering together in the UK" altMs={u('about.photo').ms} sizes="(min-width:960px) 56vw, 92vw" /><figcaption><L en="AI-generated illustration of community life" ms="Ilustrasi kehidupan komuniti janaan AI" /></figcaption></figure>
+    </div>
+    <aside class="map" aria-labelledby="map-h">
+      <h3 id="map-h"><L k="about.mapTitle" /></h3>
+      <p class="hint"><L k="about.mapHint" /></p>
+      <svg viewBox={`0 0 ${uk.w} ${uk.h}`} role="group" aria-label="Schematic map of the United Kingdom with seven regional chapters" data-ms-label="Peta skematik United Kingdom dengan tujuh cawangan wilayah">
+        <path d={uk.d} class="land" />
+        {keys.map((k, i) => { const [x, y] = pt(k); return (
+          <g class="dot" role="button" tabindex="0" aria-pressed="false" data-chapter={k} aria-label={`${i + 1}. ${a.chapters[i]}`} data-ms-label={`${i + 1}. ${ms.chapters[i]}`}>
+            <circle cx={x} cy={y} r="12" /><text x={x} y={y + 4} text-anchor="middle">{i + 1}</text>
+          </g>); })}
+      </svg>
+      <p class="note"><L k="about.mapNote" /></p>
+      <ol class="chapters" aria-label="Regional chapters" data-ms-label="Cawangan wilayah">
+        {a.chapters.map((c, i) => (
+          <li><button type="button" data-chapter={keys[i]} aria-pressed="false"><span class="n">{i + 1}</span><span class="lbl"><L en={c} ms={ms.chapters[i]} /></span></button></li>
+        ))}
+      </ol>
+      <p id="chapter-status" class="status js-only" role="status" aria-live="polite"></p>
+    </aside>
+    <ul class="facts" aria-label="Key facts" data-ms-label="Fakta utama">
+      {a.key_facts.map((f) => <li><strong>{f.value}</strong><span><L en={f.label_en} ms={f.label_ms} /></span></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+.grid{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
+.intro h2{max-width:30ch;font-size:clamp(1.55rem,1.1rem + 1.5vw,2.25rem);line-height:1.2}
+.story>*+*{margin-top:1.1rem}
+.lede{font:var(--fs-lede)/1.4 var(--f-display);color:var(--navy);max-width:34ch}
+.story p{max-width:42rem}
+.fullname{font-size:.9rem;color:var(--muted);border-left:3px solid var(--gold);padding-left:.8rem}
+.photo{margin-top:1.5rem!important}.photo :global(img),.photo :global(.ph){aspect-ratio:16/10;object-fit:cover;width:100%}
+.map{background:var(--navy);color:#fff;padding:clamp(1.1rem,3vw,1.8rem);min-width:0}
+.map h3{color:var(--gold)}.hint,.note{font-size:.85rem;color:#c9cbe6;margin:.4rem 0}
+.map svg{width:min(100%,19rem);margin:.8rem auto;height:auto;overflow:visible}
+.land{fill:#1d2368;stroke:#7c82d0;stroke-width:1;stroke-linejoin:round}
+.dot{cursor:pointer;outline:none}.dot circle{fill:var(--gold);stroke:var(--navy);stroke-width:2}
+.dot text{font:700 11px var(--f-body);fill:var(--navy);pointer-events:none}
+.dot:hover circle,.dot[aria-pressed="true"] circle{fill:var(--crimson);stroke:#fff}.dot[aria-pressed="true"] text,.dot:hover text{fill:#fff}
+.dot:focus-visible circle{stroke:#fff;stroke-width:3}
+.chapters{display:grid;gap:.35rem;margin-top:.8rem}
+.chapters button{width:100%;justify-content:flex-start;gap:.7rem;border-color:#ffffff33;font-weight:500;text-align:left}
+.chapters button:hover{border-color:var(--gold)}.chapters button[aria-pressed="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.n{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#ffffff1f;font-size:.8rem;flex:none}
+button[aria-pressed="true"] .n{background:var(--navy);color:#fff}
+.status{margin-top:.8rem;font:var(--fs-lede) var(--f-display);color:var(--gold);min-height:1.6em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem;border-top:3px solid var(--navy);padding-top:1.4rem}
+.facts li{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted)}
+.facts strong{font:700 clamp(1.9rem,4vw,3rem)/1 var(--f-display);color:var(--crimson)}
+@media(min-width:600px){.facts{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:960px){
+ .grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:2.5rem 3rem}
+ .intro{grid-column:1/8}.story{grid-column:1/8}
+ .map{grid-column:8/13;grid-row:1/span 2;align-self:start;margin-top:2.2rem}
+ .facts{grid-column:1/-1}
+}
+
+.intro h2{font-size:var(--fs-h2);max-width:20ch}.grid{row-gap:1.2rem}.photo :global(img){aspect-ratio:3/2;border-radius:12px}.photo figcaption{font-size:.76rem;color:var(--muted);margin-top:.35rem}.map{border-radius:12px;background:#fff;color:var(--navy);border:1px solid #ded8c9}.map h3{color:var(--navy)}.hint,.note{color:var(--muted)}.land{fill:#d5d8e6;stroke:#7a809d}.chapters button{border-color:#ded8c9;color:var(--navy);min-height:44px}.n{background:#e6e3db}.status{color:var(--crimson)}.map svg{width:min(100%,16rem)}
+
+</style>

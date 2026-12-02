@@ -1,0 +1,27 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { assets } from '../data/assets';
+interface Props { name: string; alt?: string; altMs?: string; priority?: boolean; class?: string; sizes?: string }
+const { name, alt = '', altMs, priority = false, class: cls = '', sizes } = Astro.props;
+const spec = assets[name];
+const exists = !!spec && fs.existsSync(path.join(process.cwd(), 'public/assets', spec.file));
+const decorative = !alt;
+const variants = exists && spec.file.endsWith('.webp') ? [480, 960, 1440, 1920].filter(w => w < spec.w && fs.existsSync(path.join(process.cwd(), 'public/assets', `${name}-${w}.webp`))) : [];
+const srcset = variants.length ? [...variants.map(w => `/assets/${name}-${w}.webp ${w}w`), `/assets/${spec.file} ${spec.w}w`].join(', ') : undefined;
+---
+{exists ? (
+  <img src={`/assets/${spec.file}`} alt={alt} width={spec.w} height={spec.h} srcset={srcset} sizes={srcset ? sizes : undefined}
+    loading={priority ? 'eager' : 'lazy'} decoding="async" fetchpriority={priority ? 'high' : 'auto'} class={cls} data-ms-label={altMs} />
+) : Astro.slots.has('default') ? (
+  <slot />
+) : (
+  <div class:list={['ph', cls]} style={`aspect-ratio:${spec?.w ?? 3}/${spec?.h ?? 2}`}
+    role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : alt} aria-hidden={decorative ? 'true' : undefined} data-ms-label={altMs}>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 10 7 13 12-5 0-10 2-13 6-3-4-8-6-13-6 3-5 10-7 13-12zM20 24c6 1 9 6 7 11-3-3-5-3-7 1-2-4-4-4-7-1-2-5 1-10 7-11z" fill="currentColor"/></svg>
+  </div>
+)}
+<style>
+.ph{width:100%;display:grid;place-items:center;color:#ffffff30;background:linear-gradient(135deg,var(--navy-2),var(--navy))}
+.ph svg{width:clamp(28px,12%,72px)}
+</style>

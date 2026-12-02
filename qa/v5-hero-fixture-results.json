@@ -1,0 +1,94 @@
+{
+  "scope": "Isolated English hero fixture using V5 CSS and transpiled main.ts, not full Astro build",
+  "reducedMotion": "passed",
+  "results": [
+    {
+      "viewport": "320x568",
+      "initialKL": "0",
+      "manualLondon": "1",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "controlsInside": true,
+      "statsClear": true,
+      "visibleScene": "1",
+      "errors": []
+    },
+    {
+      "viewport": "390x844",
+      "initialKL": "0",
+      "manualLondon": "1",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "controlsInside": true,
+      "statsClear": true,
+      "visibleScene": "1",
+      "errors": []
+    },
+    {
+      "viewport": "430x932",
+      "initialKL": "0",
+      "manualLondon": "1",
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "controlsInside": true,
+      "statsClear": true,
+      "visibleScene": "1",
+      "errors": []
+    },
+    {
+      "viewport": "768x1024",
+      "initialKL": "0",
+      "manualLondon": "1",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "controlsInside": true,
+      "statsClear": true,
+      "visibleScene": "1",
+      "errors": []
+    },
+    {
+      "viewport": "1024x768",
+      "initialKL": "1",
+      "manualLondon": "1",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "controlsInside": true,
+      "statsClear": true,
+      "visibleScene": "1",
+      "errors": []
+    },
+    {
+      "viewport": "1366x768",
+      "initialKL": "1",
+      "manualLondon": "1",
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "controlsInside": true,
+      "statsClear": true,
+      "visibleScene": "1",
+      "errors": []
+    },
+    {
+      "viewport": "1920x1080",
+      "initialKL": "1",
+      "manualLondon": "1",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "controlsInside": true,
+      "statsClear": true,
+      "visibleScene": "1",
+      "errors": []
+    },
+    {
+      "viewport": "2560x1440",
+      "initialKL": "1",
+      "manualLondon": "1",
+      "scrollWidth": 2560,
+      "clientWidth": 2560,
+      "controlsInside": true,
+      "statsClear": true,
+      "visibleScene": "1",
+      "errors": []
+    }
+  ]
+}

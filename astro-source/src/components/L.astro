@@ -1,0 +1,6 @@
+---
+import { u } from '../lib/i18n';
+const { k, en, ms } = Astro.props as { k?: string; en?: string; ms?: string };
+const p = k ? u(k) : { en: en ?? '', ms: ms ?? en ?? '' };
+---
+<span class="t-en" lang="en-GB">{p.en}</span><span class="t-ms" lang="ms">{p.ms}</span>

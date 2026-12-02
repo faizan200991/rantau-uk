@@ -1,0 +1,53 @@
+---
+import L from './L.astro';
+const items = ['about', 'history', 'vision', 'committee', 'festival', 'join'];
+---
+<a class="skip" href="#main"><L k="skip" /></a>
+<div class="demo"><span>Demo content — fictional organisation</span><span class="t-ms" lang="ms"> · Kandungan demo — organisasi fiksyen</span></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="rantauuk — Rantau UK, back to top">
+      <img src="/assets/wau-bulan.svg" width="28" height="40" alt="" aria-hidden="true" />
+      <span>rantau<b> uk</b></span>
+    </a>
+    <nav id="site-nav" aria-label="Main navigation" data-ms-label="Navigasi utama">
+      <ul>{items.map((i) => <li><a href={`#${i}`}><L k={`nav.${i}`} /></a></li>)}</ul>
+    </nav>
+    <div class="ctrls">
+      <button id="lang-btn" type="button" class="js-only" aria-label="BM: tukar ke Bahasa Melayu">BM</button>
+      <button id="menu-btn" type="button" class="js-only burger" aria-expanded="false" aria-controls="site-nav"><L k="nav.menu" /></button>
+    </div>
+  </div>
+  <div class="string js-only" aria-hidden="true"><i id="string-line"></i><svg id="string-kite" width="18" height="18" viewBox="0 0 32 32"><path d="M16 2l12 14-12 14L4 16z" fill="#F5C400"/></svg></div>
+</header>
+<style>
+.demo{background:var(--gold);color:var(--navy);text-align:center;font:700 .78rem/1.3 var(--f-body);padding:.35rem var(--gutter)}
+header.site{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff22}
+.bar{display:flex;align-items:center;gap:1rem;min-height:var(--header-h)}
+.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;font:700 1.35rem var(--f-display);min-height:44px}
+.logo b{color:var(--gold);font-weight:700}
+nav{margin-left:auto}
+nav ul{display:flex;gap:.25rem 1.1rem}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.92rem;padding-inline:.15rem}
+nav a:hover,nav a[aria-current="location"]{color:var(--gold)}
+.ctrls{display:flex;gap:.5rem}
+.ctrls button{min-height:44px;min-width:44px;padding:.3rem .8rem;border-color:var(--gold);color:var(--gold);font-size:.9rem}
+.burger{display:none!important}
+.string{position:relative;height:3px;background:#ffffff1a}
+#string-line{position:absolute;inset:0 auto 0 0;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+#string-kite{position:absolute;left:0;top:-8px}
+@media(max-width:900px){
+  .bar{gap:.5rem}
+  .burger{display:inline-flex!important}
+  .ctrls{margin-left:auto}
+  nav{position:absolute;left:0;right:0;top:100%;margin:0;background:var(--navy);display:none;padding:.5rem var(--gutter) 1rem;border-bottom:3px solid var(--gold)}
+  :global(html.js) nav:global(.open){display:block}
+  :global(html:not(.js)) nav{display:block;position:static;order:3;width:100%;padding:0;border:0;overflow-x:auto}
+  :global(html:not(.js)) .bar{flex-wrap:wrap}
+  nav ul{flex-direction:column}
+  :global(html:not(.js)) nav ul{flex-direction:row;flex-wrap:wrap}
+  nav a{min-height:48px;font-size:1.05rem;width:100%}
+}
+
+.logo{font-size:1.4rem;letter-spacing:-.045em}.logo img{object-fit:contain;width:28px;height:36px}.ctrls button{border-radius:7px}.string{height:2px}
+</style>

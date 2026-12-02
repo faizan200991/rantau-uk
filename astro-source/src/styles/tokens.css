@@ -1,0 +1,9 @@
+:root{
+--navy:#0B1033;--navy-2:#161b4d;--gold:#EDBA35;--crimson:#B4182D;--ivory:#F7F4EC;--white:#fff;--ink:#14173a;--muted:#4b4f73;
+--max:72rem;--gutter:clamp(1rem,4vw,2.5rem);--section:clamp(3rem,5.5vw,5rem);--header-h:56px;
+--f-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--fs-body:clamp(1rem,.95rem + .25vw,1.125rem);--fs-lede:clamp(1.15rem,1rem + .7vw,1.5rem);
+--fs-h2:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);--fs-h3:clamp(1.2rem,1.05rem + .6vw,1.5rem);
+--fs-h1:clamp(2.1rem,1.2rem + 4.4vw,4.75rem);
+}

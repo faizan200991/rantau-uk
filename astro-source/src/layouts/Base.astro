@@ -1,0 +1,25 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { content } from '../lib/i18n';
+const a = content.about;
+const title = `${a.name} — ${content.flagship_event.name} | ${a.tagline_en}`;
+const desc = `${a.summary_en} Demo content — fictional organisation.`;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title data-ms={`${a.name} — ${content.flagship_event.name} | ${a.tagline_ms}`}>{title}</title>
+<meta name="description" content={desc} />
+<meta name="theme-color" content="#0B1033" />
+<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} />
+<meta property="og:locale" content="en_GB" /><meta property="og:locale:alternate" content="ms_MY" /><meta property="og:site_name" content="Rantau UK (fictional)" />
+<meta name="twitter:card" content="summary_large_image" />
+{Astro.site && <meta property="og:image" content={new URL("/assets/hero-journey.webp", Astro.site).href} />}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script is:inline>try{if(localStorage.getItem('rantau-lang')==='ms')document.documentElement.lang='ms'}catch(e){}</script>
+</head>
+<body><slot /><script src="../scripts/main.ts"></script></body>
+</html>

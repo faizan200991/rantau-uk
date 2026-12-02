@@ -1,0 +1,60 @@
+---
+import L from './L.astro';
+import { content, ms } from '../lib/i18n';
+const v = content.vision_mission;
+const icons = [
+ '<path d="M14 30a8 8 0 0 1 0-11l5-5M30 14a8 8 0 0 1 0 11l-5 5M16 28l12-12"/>',
+ '<path d="M22 38C6 28 6 14 14 10c4-2 8 0 8 4 0-4 4-6 8-4 8 4 8 18-8 28z"/>',
+ '<path d="M22 4l14 16-14 6-14-6zM22 26v14M22 30c-4 3-4 6 0 8"/>',
+ '<path d="M22 40V20M22 24C12 24 10 14 10 10c10 0 12 6 12 14zM22 20c0-6 4-10 12-10 0 6-4 10-12 10z"/>'];
+---
+<section id="vision" class="section" aria-labelledby="vm-h">
+  <div class="wrap">
+    <p class="kicker"><L k="vm.kicker" /></p>
+    <h2 id="vm-h" class="sr-only"><L k="vm.kicker" /></h2>
+    <div class="panels">
+      <article class="vision"><h3><L k="vm.vision" /></h3><p><L en={v.vision_en} ms={v.vision_ms} /></p></article>
+      <article class="mission"><h3><L k="vm.mission" /></h3><p><L en={v.mission_en} ms={v.mission_ms} /></p></article>
+    </div>
+    <h3 class="sub"><L k="vm.commit" /></h3>
+    <ol class="commit">
+      {v.commitments.map((c, i) => (
+        <li><span class="no">0{i + 1}</span><svg viewBox="0 0 44 44" aria-hidden="true" set:html={icons[i]} /><h4><L en={c.title_en} ms={c.title_ms} /></h4><p><L en={c.body_en} ms={ms.commitments[i]} /></p></li>
+      ))}
+    </ol>
+    <h3 class="sub"><L k="vm.values" /></h3>
+    <ul class="values">
+      {v.values.map((x, i) => <li><strong>{x.name}</strong><span><L en={x.meaning_en} ms={ms.values[i]} /></span></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+.panels{display:grid;gap:0;margin-top:.5rem}
+.panels h3{font:700 .78rem var(--f-body);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem}
+.panels p{font:clamp(1.35rem,1rem + 1.8vw,2.3rem)/1.25 var(--f-display)}
+.vision{background:var(--navy) url(/assets/pattern-songket.svg);background-blend-mode:soft-light;color:#fff;padding:clamp(1.5rem,5vw,3.5rem)}.vision h3{color:var(--gold)}
+.mission{background:var(--crimson);color:#fff;padding:clamp(1.5rem,5vw,3rem)}
+.sub{margin:clamp(2.5rem,6vw,4rem) 0 1rem;font-size:1.1rem;color:var(--crimson);font-family:var(--f-body);letter-spacing:.14em;text-transform:uppercase}
+.commit{border-top:3px solid var(--navy)}
+.commit li{display:grid;grid-template-columns:auto 2.6rem 1fr;gap:.2rem 1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid #14173a33}
+.no{font:700 .85rem var(--f-body);color:var(--crimson)}
+.commit svg{width:2.6rem;height:2.6rem;fill:none;stroke:var(--crimson);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.commit h4{font:700 1.4rem var(--f-display)}
+.commit p{grid-column:1/-1;color:var(--muted);max-width:38rem}
+.values{display:grid;gap:0;background:var(--gold);color:var(--navy)}
+.values li{padding:1.3rem clamp(1rem,3vw,2rem);display:flex;flex-direction:column;gap:.3rem;border-bottom:2px solid var(--navy)}
+.values li:last-child{border:0}
+.values strong{font:700 clamp(1.6rem,3.5vw,2.4rem)/1 var(--f-display)}
+@media(min-width:720px){
+ .commit li{grid-template-columns:3rem 3rem minmax(0,1fr) minmax(0,2fr);gap:1.5rem}.commit p{grid-column:auto}
+ .values{grid-template-columns:repeat(3,1fr)}.values li{border-bottom:0;border-right:2px solid var(--navy)}.values li:last-child{border:0}
+}
+@media(min-width:900px){
+ .panels{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .vision{grid-column:1/9;grid-row:1;padding-bottom:5rem}
+ .mission{grid-column:5/13;grid-row:2;margin-top:-3rem;position:relative;box-shadow:-1rem 1rem 0 var(--gold)}
+}
+
+.panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem}.vision,.mission{grid-column:auto;grid-row:auto;margin:0;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:none;border-radius:10px}.mission{background:#fff;color:var(--navy);border:1px solid #ded8c9}.mission h3{color:var(--crimson)}.panels p{font-size:clamp(1.35rem,2.3vw,1.9rem)}.values{background:#eee7d8;border-radius:10px}.values li{border-color:#d5cbb7}.values strong{color:var(--crimson)}.commit{border-top:1px solid #cfc6b5}.commit li{padding:.85rem 0}
+
+</style>

@@ -1,0 +1,54 @@
+---
+import L from './L.astro';
+import Img from './Img.astro';
+import { content, ms } from '../lib/i18n';
+const h = content.history;
+---
+<section id="history" class="section on-dark" aria-labelledby="hist-h">
+  <div class="wrap layout">
+    <header class="side">
+      <p class="kicker"><L k="history.kicker" /></p>
+      <h2 id="hist-h"><L en="28 years of memories." ms="28 tahun kenangan." /></h2><p class="intro"><L en={h.intro_en} ms={h.intro_ms} /></p><p class="note"><L en="Illustrated fictional history · AI-generated and original editorial artwork." ms="Sejarah fiksyen bergambar · janaan AI dan ilustrasi editorial asal." /></p>
+      <nav aria-label="Jump to a year" data-ms-label="Lompat ke tahun" class="yrs js-only">
+        <ul>{h.milestones.map((m) => <li><a href={`#y${m.year}`}>{m.year}</a></li>)}</ul>
+      </nav>
+    </header>
+    <ol class="tl">
+      {h.milestones.map((m, i) => (
+        <li id={`y${m.year}`} class="item">
+          <div class="pic"><Img name={`history-${m.year}`} alt={m.title_en} altMs={m.title_ms} sizes="(min-width:1100px) 260px, (min-width:700px) 43vw, 90vw" /></div>
+          <div class="txt">
+            <p class="yr">{m.year}</p>
+            <h3><L en={m.title_en} ms={m.title_ms} /></h3>
+            <p><L en={m.body_en} ms={ms.milestones[i]} /></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+section{background:var(--navy);color:#fff}
+.layout{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
+.side h2{max-width:16ch}
+.yrs{margin-top:1.5rem}.yrs ul{display:flex;flex-wrap:wrap;gap:.4rem}
+.yrs a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border:1px solid #ffffff44;text-decoration:none;font-weight:600}
+.yrs a:hover,.yrs a[aria-current="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.tl{border-left:2px dotted var(--gold);padding-left:clamp(.9rem,3vw,1.6rem);display:grid;gap:clamp(2rem,5vw,3.5rem);min-width:0}
+.item{display:grid;gap:1rem;position:relative;min-width:0}
+.item::before{content:"";position:absolute;left:calc(-1*clamp(.9rem,3vw,1.6rem) - 7px);top:.6rem;width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+.pic :global(img),.pic :global(.ph){aspect-ratio:4/3;width:100%;object-fit:cover}
+.yr{font:700 clamp(2.6rem,6vw,4.2rem)/1 var(--f-display);color:var(--gold);margin-bottom:.4rem}
+.txt p:last-child{color:#d8daf0;max-width:34rem;margin-top:.6rem}
+@media(min-width:720px){.item{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:2rem}.item:nth-child(even) .pic{order:2}}
+@media(min-width:1000px){
+ .layout{grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:3rem}
+ .side{position:sticky;top:calc(var(--header-h) + 1.5rem);align-self:start}
+}
+
+.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}.side{position:static}.side h2{max-width:none}.intro{margin-top:.65rem;color:#d8daf0}.note{font-size:.78rem;color:#d8daf0;margin-top:.35rem}.yrs{margin-top:1rem}.tl{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));border:0;padding:0;gap:1rem}.item{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;background:#ffffff08;border:1px solid #ffffff25;padding:1.15rem;border-radius:10px;scroll-margin-top:1rem}.item::before{display:none}.item:nth-child(even) .pic{order:0}.pic :global(img),.pic :global(.ph){width:131px;height:57px;object-fit:cover;aspect-ratio:auto;border-radius:5px}.yr{font-size:2.3rem}.txt h3{font-size:1.15rem}.txt p:last-child{font-size:.94rem}.txt{min-width:0}@media(min-width:1100px){.tl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* V6 full-resolution archive images and consistent cards */
+.item{padding:0;overflow:hidden;gap:0}.item .pic{width:100%}.pic :global(img),.pic :global(.ph){width:100%;height:auto;aspect-ratio:4/3;border-radius:0;object-fit:cover}.txt{padding:1rem;flex:1}.tl{align-items:stretch}.yr{font-size:2.2rem}.txt p:last-child{line-height:1.5}
+</style>

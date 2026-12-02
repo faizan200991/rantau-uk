@@ -1,0 +1,26 @@
+---
+import L from './L.astro';
+import { content, ms } from '../lib/i18n';
+const c = content.contact;
+---
+<footer>
+  <div class="wrap cols">
+    <div><p class="brand">rantau<b>uk</b></p><p class="tag"><L en={content.about.tagline_en} ms={content.about.tagline_ms} /></p></div>
+    <div><h2><L k="foot.contact" /></h2><p>{c.email}</p><p>{c.festival_email}</p><p><L en={c.helpline} ms={ms.contact.helpline} /></p><p><L en={c.address} ms={ms.contact.address} /></p></div>
+    <div><h2><L k="foot.social" /></h2><p>Instagram {c.social.instagram}</p><p>TikTok {c.social.tiktok}</p><p>Facebook {c.social.facebook}</p><p>LinkedIn {c.social.linkedin}</p></div>
+  </div>
+  <div class="wrap legal">
+    <p class="badge">Demo content — fictional organisation</p>
+    <p><L k="foot.demo" /></p>
+    <p><L en={content.footer.text_en} ms={ms.footer} /></p>
+  </div>
+</footer>
+<style>
+footer{background:var(--navy);color:#fff;padding-block:clamp(2.5rem,6vw,4rem) 1.5rem;font-size:.92rem}
+.cols{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
+.brand{font:700 1.8rem var(--f-display)}.brand b{color:var(--gold)}.tag{font:italic 1.05rem var(--f-display);color:var(--gold)}
+h2{font:700 .78rem var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.legal{margin-top:2rem;padding-top:1.2rem;border-top:1px solid #ffffff33;color:#c9cbe6;display:grid;gap:.5rem}
+.badge{display:inline-block;justify-self:start;background:var(--gold);color:var(--navy);font-weight:700;padding:.3rem .7rem}
+@media(min-width:760px){.cols{grid-template-columns:1.2fr 1fr 1fr}}
+</style>

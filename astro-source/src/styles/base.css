@@ -1,0 +1,32 @@
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
+body{font:var(--fs-body)/1.6 var(--f-body);background:var(--ivory);color:var(--ink);overflow-x:clip}
+img,svg{display:block;max-width:100%}img{height:auto}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:var(--fs-h2)}h3{font-size:var(--fs-h3)}
+p,li{overflow-wrap:break-word}
+a{color:inherit}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 6px var(--navy)}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:.55rem 1.15rem;border:2px solid currentColor;background:none;color:inherit;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn--gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn--gold:hover{background:#ffd633}
+.btn--ghost{color:#fff}.btn--ghost:hover{background:#ffffff1f}
+.wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}
+.section{padding-block:var(--section)}
+.kicker{font:700 .78rem/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--crimson);margin-bottom:1rem}
+.on-dark .kicker,.kicker--gold{color:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--gold);color:var(--navy);padding:.7rem 1rem;font-weight:700}
+.skip:focus{top:.5rem}
+/* bilingual: both languages are in the static HTML; CSS shows one */
+html:not([lang^="ms"]) .t-ms,html[lang^="ms"] .t-en{display:none!important}
+html:not(.js) .js-only{display:none!important}
+html.js .no-js-only{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+button,.btn{border-radius:7px}
+
+[hidden]{display:none!important}
+button,a,input,select{touch-action:manipulation}
