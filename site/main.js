@@ -5,11 +5,7 @@ const KEY = 'rantau-lang';
 /* ---------- Language: toggles html[lang]; CSS shows the matching spans. No re-render, so form state survives. ---------- */
 function applyLang(l) {
     html.lang = l === 'ms' ? 'ms' : 'en-GB';
-    const btn = document.getElementById('lang-btn');
-    if (btn) {
-        btn.textContent = l === 'ms' ? 'EN' : 'BM';
-        btn.setAttribute('aria-label', l === 'ms' ? 'EN: switch to English' : 'BM: tukar ke Bahasa Melayu');
-    }
+    $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     $$('[data-ms-label]').forEach((el) => {
         const attr = el.tagName === 'IMG' ? 'alt' : 'aria-label';
         if (!el.dataset.enLabel)
@@ -29,7 +25,7 @@ function applyLang(l) {
     }
     catch { /* storage may be blocked */ }
 }
-document.getElementById('lang-btn')?.addEventListener('click', () => applyLang(html.lang.startsWith('ms') ? 'en' : 'ms'));
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang))); 
 applyLang(html.lang.startsWith('ms') ? 'ms' : 'en');
 /* ---------- Mobile menu ---------- */
 const mb = document.getElementById('menu-btn'), nav = document.getElementById('site-nav');
@@ -78,14 +74,28 @@ $$('[data-chapter]').forEach((el) => {
         pick(el.dataset.chapter);
     } });
 });
-/* ---------- History year nav highlight ---------- */
-const links = $$('.yrs a');
-if (links.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting)
-        links.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + en.target.id))); }), { rootMargin: '-35% 0px -55% 0px' });
-    links.forEach((a) => { const t = document.querySelector(a.hash); if (t)
-        io.observe(t); });
+/* ---------- History exhibition: all stories remain in HTML ---------- */
+const historyLinks = $$('.yrs a'), historyItems = $$('#history .tl > li');
+let historyIndex = 0;
+function selectHistory(index) {
+    if (!historyItems.length) return;
+    historyIndex = Math.max(0, Math.min(historyItems.length - 1, index));
+    historyItems.forEach((item, i) => item.hidden = i !== historyIndex);
+    historyLinks.forEach((link, i) => { if (i === historyIndex) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current'); });
+    document.getElementById('history-count').textContent = `${historyIndex + 1} / ${historyItems.length}`;
+    $$('[data-history-step]').forEach(b => b.disabled = b.dataset.historyStep === '-1' ? historyIndex === 0 : historyIndex === historyItems.length - 1);
 }
+function historyFromHash(){const i = historyItems.findIndex(x => '#'+x.id === location.hash); if(i >= 0) selectHistory(i);}
+historyLinks.forEach((a,i) => a.addEventListener('click', e => {e.preventDefault(); selectHistory(i); history.replaceState(null,'','#'+historyItems[i].id); }));
+$$('[data-history-step]').forEach(b => b.addEventListener('click', () => {selectHistory(historyIndex + Number(b.dataset.historyStep)); history.replaceState(null,'','#'+historyItems[historyIndex].id);}));
+selectHistory(0); historyFromHash(); addEventListener('hashchange', historyFromHash);
+/* Committee: inline expandable full view, same URL and mandatory section. */
+const team = document.getElementById('team-full');
+function showTeam(){if(team) team.open=true;}
+function teamFromHash(){if(location.hash === '#committee' || location.hash === '#team-full') showTeam();}
+teamFromHash(); addEventListener('hashchange', teamFromHash);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return; if(a.hash==='#committee') showTeam(); else if(a.closest('#site-nav,footer') && team) team.open=false;});
+document.querySelector('[data-team-close]')?.addEventListener('click',()=>{team.open=false; team.querySelector('summary').focus({preventScroll:true}); document.getElementById('committee').scrollIntoView({block:'start'});});
 /* ---------- Demo ticket calculator: integers 0-20, early-bird date-aware in Europe/London ---------- */
 const calc = document.querySelector('#calc');
 if (calc) {
@@ -102,7 +112,9 @@ if (calc) {
         early.disabled = true;
     }
     const clean = (i) => Math.min(20, Math.max(0, Math.floor(Number(i.value) || 0)));
-    const update = () => { out.textContent = '£' + inputs.reduce((s, i) => s + clean(i) * Number(i.dataset.price), 0); };
+    const update = () => { out.textContent = '£' + inputs.reduce((s, i) => s + clean(i) * Number(i.dataset.price), 0); inputs.forEach(i=>{const n=clean(i); i.parentElement.querySelectorAll('[data-step]').forEach(b=>b.disabled=i.disabled || (b.dataset.step==='-1'?n===0:n===20));}); };
+    $$('[data-step]',calc).forEach(b=>b.addEventListener('click',()=>{const i=b.parentElement.querySelector('input'); if(!i.disabled){i.value=String(Math.max(0,Math.min(20,clean(i)+Number(b.dataset.step)))); update();}}));
+    calc.querySelector('[data-ticket-reset]')?.addEventListener('click',()=>{inputs.forEach(i=>i.value='0');update();});
     inputs.forEach((i) => {
         i.addEventListener('keydown', (e) => { if (['e', 'E', '+', '-', '.', ','].includes(e.key))
             e.preventDefault(); });
@@ -234,21 +246,19 @@ if (hero) {
     // Keep the enhancement functional without GSAP or WebGL; no pinned sections or scroll interception.
     updateHero();
 }
-/* Page progress and current navigation: native, small, no dependency on animation libraries. */
-const line = document.getElementById('string-line'), progressKite = document.getElementById('string-kite');
-let progressFrame = 0;
-function updateProgress() { progressFrame = 0; const p = clamp01(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); if (line)
-    line.style.transform = `scaleX(${p})`; if (progressKite)
-    progressKite.style.transform = `translateX(${p * Math.max(0, document.documentElement.clientWidth - 18)}px)`; }
-addEventListener('scroll', () => { if (!progressFrame)
-    progressFrame = requestAnimationFrame(updateProgress); }, { passive: true });
-updateProgress();
+/* Current navigation only; no scroll progress decoration. */
 const navLinks = $$('#site-nav a');
-if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => { for (const entry of entries)
-        if (entry.isIntersecting)
-            navLinks.forEach(a => a.hash === '#' + entry.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); }, { rootMargin: '-15% 0px -65% 0px' });
-    navLinks.forEach(a => { const section = document.getElementById(a.hash.slice(1)); if (section)
-        observer.observe(section); });
+const navSections = navLinks.map(a => document.getElementById(a.hash.slice(1)));
+let navFrame = 0;
+function currentNav(){
+    navFrame=0;
+    const threshold=(document.querySelector('header.site')?.offsetHeight || 60)+Math.min(innerHeight*.2,100);
+    let active=0;
+    navSections.forEach((section,i)=>{if(section && section.getBoundingClientRect().top<=threshold) active=i;});
+    navLinks.forEach((a,i)=>{if(i===active) a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
 }
+function scheduleNav(){if(!navFrame) navFrame=requestAnimationFrame(currentNav);}
+addEventListener('scroll',scheduleNav,{passive:true});addEventListener('resize',scheduleNav,{passive:true});
+team?.addEventListener('toggle',scheduleNav);
+currentNav();
 export {};

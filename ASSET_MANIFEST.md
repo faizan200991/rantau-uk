@@ -1,6 +1,6 @@
-# V6 asset manifest
+# V7 asset manifest
 
-All file paths below are under site/assets. SVG sources and favicon are also included.
+Paths are relative to site/assets. Pixel dimensions are actual, not upscaled claims.
 
 | File | Pixels | KB |
 |---|---:|---:|
@@ -24,12 +24,8 @@ All file paths below are under site/assets. SVG sources and favicon are also inc
 | community-01.webp | 768×512 | 77.8 |
 | festival-01-480.webp | 480×320 | 51.7 |
 | festival-01.webp | 768×512 | 139.5 |
-| festival-02-480.webp | 480×360 | 8.8 |
-| festival-02.webp | 1200×900 | 32.6 |
-| festival-03-480.webp | 480×360 | 5.1 |
-| festival-03.webp | 1200×900 | 19.6 |
-| festival-04-480.webp | 480×360 | 8.3 |
-| festival-04.webp | 1200×900 | 29.9 |
+| festival-02.webp | 360×541 | 36.9 |
+| festival-03.webp | 360×541 | 30.9 |
 | hero-journey-1440.webp | 1440×810 | 164.1 |
 | hero-journey-480.webp | 480×270 | 24.9 |
 | hero-journey-960.webp | 960×540 | 75.4 |
@@ -40,17 +36,16 @@ All file paths below are under site/assets. SVG sources and favicon are also inc
 | hero-london.webp | 768×512 | 52.4 |
 | history-1998-480.webp | 480×360 | 28.3 |
 | history-1998.webp | 1200×900 | 132.3 |
-| history-2001-480.webp | 480×360 | 8.9 |
-| history-2001.webp | 1200×900 | 30.0 |
+| history-2001.webp | 360×541 | 33.4 |
 | history-2006-480.webp | 480×360 | 6.6 |
 | history-2006.webp | 1200×900 | 23.7 |
-| history-2012-480.webp | 480×360 | 3.0 |
-| history-2012.webp | 1200×900 | 10.9 |
-| history-2017-480.webp | 480×360 | 4.0 |
-| history-2017.webp | 1200×900 | 14.4 |
-| history-2020-480.webp | 480×360 | 7.0 |
-| history-2020.webp | 1200×900 | 22.4 |
-| history-2023-480.webp | 480×360 | 7.9 |
-| history-2023.webp | 1200×900 | 26.4 |
-| history-2026-480.webp | 480×360 | 6.6 |
-| history-2026.webp | 1200×900 | 22.5 |
+| history-2012.webp | 360×541 | 23.9 |
+| history-2017.webp | 360×541 | 29.4 |
+| history-2020.webp | 360×541 | 25.1 |
+| history-2023.webp | 360×541 | 63.0 |
+| history-2026.webp | 360×541 | 44.7 |
+
+SVG assets: hero-kl-illustration.svg, hero-london-illustration.svg, history-2006.svg, pattern-songket.svg, wau-bulan.svg.
+
+## V7.1 identity
+`site/assets/brand-mark.svg`: dedicated transparent wau emblem. `site/favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png`: matching browser/device icons. Original `wau-bulan.svg` retained for the hero.

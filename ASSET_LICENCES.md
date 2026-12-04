@@ -1,16 +1,19 @@
-# V6 asset provenance and usage
+# V7 asset provenance and usage
 
-All Rantau identities, organisational history, figures and events are fictional. Artwork is illustrative, not archival evidence. No external stock or Wikimedia photographs were downloaded or included in V6. All website image assets are local.
+All organisation information is fictional. Images are illustrative. No external photographs or stock licences are claimed. The existing V6 attribution is archived at `qa/V6-ASSET_LICENCES.md`.
 
-| Asset group | Origin | Notes |
+| Asset | Origin | Notes |
 |---|---|---|
-| hero-kl, hero-london, community-01, festival-01 | ChatGPT image generation, V4 | Cropped from original 2×2 generated artwork and compressed; fictional event/community scenes |
-| hero-journey | ChatGPT image generation, V5 | Fictional composite of KL and London; not an actual location |
-| committee-01 through committee-08 | ChatGPT image generation, V5 | Standalone fictional portraits; 960×1200 main and 480px variants |
-| history-1998 | ChatGPT image generation, V6, 2 Dec 2026 | Fictional photographic-style six-student kitchen illustration, 1200×900 and 480×360 |
-| history-2001, 2006, 2012, 2017, 2020, 2023, 2026 | ChatGPT-assisted original SVG artwork, V6 | Distinct editorial vector scenes; source SVG plus 1200×900 and 480×360 WebP |
-| festival-02, 03, 04 | ChatGPT-assisted original SVG artwork, V6 | Satay, kite activities and night market; source SVG plus optimised WebP; not photos |
-| wau-bulan, pattern-songket, city skyline SVGs and favicon | Original generated/code-drawn vector artwork, V3–V5 | No real BPN logo or government seals |
-| UK map geometry | Inherited V2 schematic | See historical manifest and licence notes for original attribution. Not a precise geographic boundary map. |
+| hero-kl, hero-london, community-01, festival-01 | ChatGPT image generation, V4 | Cropped from generated 2×2 sheet; festival-01 reused for general stalls/string-light imagery in Pasar Malam activity; not a night-time documentary photo |
+| hero-journey | ChatGPT image generation, V5 | Fictional cinematic composite |
+| committee-01–08 | ChatGPT image generation, V5 | Fictional standalone portraits, unchanged |
+| history-1998 | ChatGPT image generation, V6 | Fictional kitchen reconstruction, unchanged |
+| history-2006 | V6 original vector artwork | Schematic map, unchanged |
+| history-2001, 2012, 2017, 2020, 2023, 2026; festival-02, festival-03 | ChatGPT image generation, V7, 4 Dec 2026 | Crops from a 4×2 generated contact sheet (1448×1086). Approx. 360×541 each; stored as WebP without upscaling. |
+| wau-bulan, pattern-songket, skyline SVGs, favicon | Original generated/code-drawn vector artwork | No real BPN logo or government seals |
+| UK map geometry | Inherited V2 schematic | See historical manifest and licensing notes for attribution; not precise boundaries. |
 
-AI-generated artwork is provided subject to applicable generation-service terms and rights; do not claim a third-party stock licence or guaranteed exclusivity. The illustrations and their variants were generated for this fictional demo. Do not associate these portraits with real people. The historical asset notes are under qa/ for provenance. No unverified licence or externally hosted photographs are used.
+AI-generated artwork is subject to applicable generation-service terms and rights. Do not associate portraits with real people. The separate generated V7 concept poster was not used as website imagery or as verification evidence. It contains simulated interface and test claims, not measured results.
+
+## V7.1 brand assets
+Original hand-authored SVG geometry, AI-assisted by ChatGPT, 2026-12-04; PNG/ICO raster derivatives of the same mark. No third-party branding or official crest used.

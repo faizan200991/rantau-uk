@@ -1,28 +1,35 @@
-# V6 verification — 2 December 2026
+# V7 testing report
 
-## Current release results (do not use historical V2 scores)
+Complete production HTML with local CSS, JavaScript and image assets embedded in Chromium; HTTP navigation blocked, CSP and network delivery not measured.
 
-| Check | Result | Scope |
-|---|---|---|
-| npm ci --offline | PASS | Root package, no third-party dependencies |
-| npm run build | PASS | Static release validation and export to dist/ |
-| npm ls --all | Empty | No third-party npm packages in deployment |
-| npm audit --offline --json | 0 vulnerabilities | Empty third-party dependency tree; no online advisory retrieval |
-| Original content JSON | PASS | Byte-identical to uploaded file |
-| JavaScript syntax | PASS | node --check |
-| Asset files | PASS | All 50 WebP files decoded; all referenced paths exist |
-| Local HTTP server | PASS | curl retrieved built index.html, byte identical |
-| Full page responsive tests | 16/16 | Eight viewports in EN and BM, complete document with all assets embedded |
-| Functional tests | 8/8 | Map, tabs and keyboard, ticket math, demo form, biographies, hero scene selection, mobile menu |
-| Without JavaScript | PASS | 390×844 and 1366×844, nav, history and both programme days visible |
-| Actual Astro build / audit | NOT VERIFIED | Registry DNS unavailable; reference source only |
-| Lighthouse mobile and desktop | NOT RUN | Lighthouse unavailable and browser local URL navigation blocked |
-| Vercel live hosting | NOT RUN | User will deploy |
+## Responsive results
 
-Viewports: 320×568, 390×844, 430×932, 768×1024, 1024×768, 1366×768, 1920×1080 and 2560×1440. All 16 language/viewport tests had no document overflow or visible content outside viewport (decorative SVG/stage excluded), no JS errors, no broken images, no unresolved in-page anchors, one H1, eight historical items and eight committee cards. Test fixture loaded real static HTML, CSS and JavaScript with images embedded as data URLs and removed srcset for fixture decoding. This verifies layout and interactions, NOT network transfer timings, responsive image candidate selection, deployed security headers or live-browser Lighthouse. Reduced motion was used for repeatable layout testing. Browser only, not real devices or screen reader.
+| Viewport | EN | BM | V6 height (EN) | V7 height (EN) | Reduction |
+|---|---|---|---:|---:|---:|
+| 320x568 | Pass | Pass | 19571 px | 11632 px | 40.6% |
+| 390x844 | Pass | Pass | 19551 px | 10841 px | 44.6% |
+| 430x932 | Pass | Pass | 19614 px | 10652 px | 45.7% |
+| 768x1024 | Pass | Pass | 12247 px | 8558 px | 30.1% |
+| 1024x768 | Pass | Pass | 10751 px | 6560 px | 39.0% |
+| 1366x768 | Pass | Pass | 10029 px | 6789 px | 32.3% |
+| 1920x1080 | Pass | Pass | 10216 px | 6920 px | 32.3% |
+| 2560x1440 | Pass | Pass | 10216 px | 6920 px | 32.3% |
 
-The root manifest deliberately contains no dependencies. `qa/v6-npm-audit.json` is the offline audit output. The previous Astro advisory query failed (see `qa/astro-audit-blocked.json`); its archived manifests are not installed by the V6 root build. No claim is made that the original Astro vulnerabilities were patched.
+Heights measured with committee gallery collapsed, default history milestone, reduced motion and English content. Expanded gallery intentionally increases height.
 
-All historical V2–V5 test reports are provenance only, not V6 results. Do not claim measured Lighthouse scores until the deployed release is audited.
+## Functional results
 
-Desktop motion test (1366×768, normal motion, embedded full page): initial KL opacity 1; London opacity 1 after scroll, CSS matrix3d active and no page errors.
+All eight viewports passed: history year buttons and previous/next; all eight history views; committee navigation and biography expansion; expanded committee layout in EN and BM; map selection; programme tabs; ticket plus/minus, fractional quantity normalisation and reset; participation choice and preserved inputs; demo form confirmation.
+
+No-JavaScript fallback passed: all eight history milestones visible, full committee accessible through native details, both programme days visible. Desktop motion test passed manual scene selection, auto scroll control, and absence of progress indicator.
+
+Original JSON byte comparison against supplied content.json and archived Astro JSON: identical. HTML IDs unique. V6-to-V7 English section spans compared: all official section content retained; only illustrative captions changed. Static production build and install passed.
+
+## Limits
+
+No live HTTP navigation, no actual Vercel delivery, no Lighthouse measurement. Embedded fixture bypasses CSP and network timing; responsive image srcset selection was not tested. Chromium only, not Safari or real mobile hardware. The old Astro source is archival, not an updated V7 framework project.
+
+See qa/v7-results.json for recorded observations. Older QA scripts/reports are historical and not current verification.
+
+## V7.1 branding verification
+Production build and static checks passed. Chromium fixture with embedded local resources: branding and header layout passed 20/20 checks (10 widths including the eight original targets and 901/950px, two languages). No document overflow, logo/control overlap, desktop nav overlap, missing brand images or JavaScript page errors. PNG dimensions and multi-resolution ICO checked. Official JSON and hero kite SVG unchanged from V7. These are targeted branding checks, not a new live-site Lighthouse audit. Browser tab appearance after deployment and browser caching remain to be verified.
