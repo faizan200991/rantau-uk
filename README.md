@@ -2,14 +2,14 @@
   <img src="site/assets/brand-mark.svg" width="78" height="78" alt="Rantau UK wau-inspired emblem">
   <h1>Rantau UK</h1>
   <p><strong>Far from home, close at heart.</strong><br><em>Jauh di rantau, dekat di hati.</em></p>
-  <p>Malaysian Diaspora Network UK &nbsp;·&nbsp; LAMAN '26</p>
+  <p>Malaysian Diaspora Network UK &nbsp;·&nbsp; WEB '26</p>
   <p><strong>Single-page website</strong> &nbsp;·&nbsp; English / Bahasa Melayu &nbsp;·&nbsp; Frontend only</p>
   <p><a href="#the-story">Our story</a> · <a href="#website-experience">Website experience</a> · <a href="#design-and-engineering">Design & engineering</a> · <a href="#getting-started">Run locally</a> · <a href="#deployment">Deploy</a> · <a href="#quality-assurance">Testing</a></p>
 </div>
 
 ![Desktop homepage with the cinematic Malaysia–Britain journey, official tagline and calls to action](docs/screenshots/01-hero.webp)
 
-> **Demo content — fictional organisation.** Rantau UK and its people, history, figures, venues and contact details are fictional, as specified by the LAMAN '26 project brief. The website is a competition entry, not an operational membership or ticketing service.
+> **Demo content — fictional organisation.** Rantau UK and its people, history, figures, venues and contact details are fictional, as specified by the WEB '26 project brief. The website is a competition entry, not an operational membership or ticketing service.
 
 ## The story
 
@@ -84,9 +84,9 @@ The participation area offers three ways to explore getting involved. Form valid
   </table>
 </div>
 
-The layout adapts to phones, tablets, laptops and large desktops. Navigation becomes a compact mobile menu, content grids reflow, and the hero uses lighter motion on smaller screens. The EN/BM control switches the language without rebuilding the page, preserves form state and remembers the chosen language when browser storage is available.
+The layout adapts to phones, tablets, laptops and large desktops. Navigation becomes a compact mobile menu, content grids reflow, and the hero uses lighter motion on smaller screens. English is the primary language under the final organiser brief (v2.1, 26 November 2026); the optional Bahasa Melayu translation is a project enhancement. The EN/BM control switches the language without rebuilding the page, preserves form state and remembers the chosen language when browser storage is available.
 
-*Screenshots in this README are actual Chromium renders of the included website, captured with local resources embedded and reduced motion enabled. They are not generated UI mockups or screenshots of a live deployment. Click any gallery image to inspect the original capture.*
+*Screenshots in this README are actual Chromium renders of the included website, captured with local resources embedded and reduced motion enabled. They are not generated UI mockups or screenshots of a live deployment. The participation screenshot reflects the final sample-only demo form; the other screenshots show the same design before minor final wording updates. Click any gallery image to inspect the original capture.*
 
 ## Design and engineering
 
@@ -105,7 +105,7 @@ The photography-style scenes and committee portraits are AI-generated illustrati
 | Native JavaScript (ES modules) | Scene motion, section navigation, chapter selection, history, committee, programme, ticket calculation and demo forms. |
 | SVG, WebP, PNG & ICO | Original brand assets, responsive local imagery, illustrations and browser icons. |
 | Node.js & npm | Lightweight local server, static validation and production build; no third-party npm dependencies in the deployable project. |
-| JSON | Original, unchanged organiser content used as the source reference for the static page. |
+| JSON | Final, unchanged organiser content (v2.1) used as the source reference for the static page. |
 | GitHub & Vercel | Source control and static hosting workflow. |
 | Astro & TypeScript | Archived development reference only; not installed or executed by the final production build. |
 
@@ -124,7 +124,7 @@ Official content.json (unchanged reference)
    npm run build -> dist/ -> Vercel static hosting
 ```
 
-Essential content is rendered in HTML before JavaScript runs. The no-JavaScript fallback keeps all history milestones readable, both programme days visible and the complete committee accessible through native expandable details. The hero is a **2.5D experience**, using layered artwork, CSS 3D perspective and scroll/pointer-driven transforms, rather than a WebGL scene. This avoids adding a heavy rendering engine.
+The final brief requires English, fictional notices, mock-only interactions, no real personal data collection, social links pointing to `#`, and UK time. The optional Malay interface is retained; participation forms use fixed fictional sample details. Essential content is rendered in HTML before JavaScript runs. The no-JavaScript fallback keeps all history milestones readable, both programme days visible and the complete committee accessible through native expandable details. The hero is a **2.5D experience**, using layered artwork, CSS 3D perspective and scroll/pointer-driven transforms, rather than a WebGL scene. This avoids adding a heavy rendering engine.
 
 ### Competition alignment
 
@@ -162,7 +162,7 @@ For production preview, stop the development server first (`Ctrl+C`), or specify
 ```text
 rantau-uk/
 ├── README.md             # Project introduction and guide
-├── content.json          # Original competition content (unchanged)
+├── content.json          # Final organiser content v2.1 (unchanged)
 ├── site/                 # Editable, deployable website
 │   ├── index.html        # Static bilingual landing page
 │   ├── styles.css        # Design system, layout and motion
@@ -179,7 +179,7 @@ rantau-uk/
 └── vercel.json           # Static deployment and security headers
 ```
 
-**Maintenance:** Edit `site/` for website changes. The original JSON is preserved as the competition reference, not dynamically consumed by the static build. Changing it or the archived Astro templates alone will not regenerate the landing page. The Astro archive contains an older dependency tree and is not an independently verified framework build; update and audit it before any future use.
+**Maintenance:** Edit `site/` for website changes. The final v2.1 JSON is preserved as the competition reference, not dynamically consumed by the static build. Changing it or the archived Astro templates alone will not regenerate the landing page. The Astro archive retains its legacy v2.0 schema separately and contains an older dependency tree and is not an independently verified framework build; update and audit it before any future use.
 
 ## Deployment
 
@@ -201,15 +201,17 @@ After deployment, open the public URL and verify navigation, assets, mobile layo
 
 ## Quality assurance
 
-The project has recorded full-page Chromium checks across eight resolutions in English and Bahasa Melayu, plus targeted branding checks at two additional tablet widths. The static production build also passed when preparing this documentation.
+The [final content verification](qa/FINAL_CONTENT_CHECK.md) records the latest v2.1 compliance and targeted browser checks.
+
+Before the final content-only update, the project recorded full-page Chromium checks across eight resolutions in English and Bahasa Melayu, plus targeted branding checks at two additional tablet widths. The static production build also passed after applying the final organiser content.
 
 | Verification | Recorded result |
 | --- | --- |
 | Production build and static validation | Passed |
-| Full-page responsive checks | 16/16 (eight viewports, two languages) |
-| Functional test suites | 8/8 viewport suites |
+| Full-page responsive checks | 16/16 (previous full checks; repeated targeted layout checks after final content update) |
+| Functional test suites | 8/8 previously recorded viewport suites; final sample membership form checked at all eight widths |
 | Targeted responsive branding checks | 20/20 (ten viewports, two languages) |
-| Original organiser JSON | Byte-for-byte preserved |
+| Final organiser JSON v2.1 | Byte-for-byte preserved |
 | Third-party root npm dependencies | 0 |
 | Root offline npm audit | 0 reported vulnerabilities |
 | Live-site Lighthouse & network verification | Pending deployment |
@@ -230,7 +232,7 @@ The project has recorded full-page Chromium checks across eight resolutions in E
 
 </details>
 
-The recorded tests cover map selection, all history views, committee expansion and biographies, programme tabs, ticket calculation and reset, demo forms and navigation. The browser checks used embedded local resources because HTTP navigation was restricted; they do not establish live delivery, CSP enforcement, network performance or compatibility with every browser. The root offline audit is not a security audit of the archived Astro project.
+The recorded pre-content-update tests cover map selection, all history views, committee expansion and biographies, programme tabs, ticket calculation and reset, demo forms and navigation. The browser checks used embedded local resources because HTTP navigation was restricted; they do not establish live delivery, CSP enforcement, network performance or compatibility with every browser. The root offline audit is not a security audit of the archived Astro project.
 
 **Lighthouse:** No measured Lighthouse scores are claimed. Once the site is hosted, run Chrome DevTools → Lighthouse for both Mobile and Desktop with Performance, Accessibility, Best Practices and SEO enabled. See the [Lighthouse verification notes](qa/LIGHTHOUSE.md).
 
@@ -238,7 +240,7 @@ Additional documentation: [Testing report](TESTING.md) · [Asset manifest](ASSET
 
 ## AI-assisted development
 
-AI was used as part of the LAMAN '26 development process, including creative direction, source implementation, visual asset generation, translation, design refinement and testing. ChatGPT and Claude contributed to development; the entrant reviewed and tested the website locally and supplied interface feedback. The deployed website does not require an AI service.
+AI was used as part of the WEB '26 development process, including creative direction, source implementation, visual asset generation, translation, design refinement and testing. ChatGPT and Claude contributed to development; the entrant reviewed and tested the website locally and supplied interface feedback. The deployed website does not require an AI service.
 
 The original organiser content is retained unchanged. Generated artwork is illustrative, and fictional identities are not represented as real individuals or documentary photographs. Asset provenance and limitations are recorded in the accompanying documentation.
 
@@ -247,5 +249,5 @@ The original organiser content is retained unchanged. Generated artwork is illus
 <div align="center">
   <img src="site/assets/brand-mark.svg" width="44" alt="Rantau UK emblem"><br>
   <strong>Two countries, one heartbeat.</strong><br>
-  <em>Built for LAMAN '26 · Far from home, close at heart.</em>
+  <em>Built for WEB '26 · Far from home, close at heart.</em>
 </div>

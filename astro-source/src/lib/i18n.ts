@@ -1,4 +1,4 @@
-import content from '../content/content.json';
+import content from '../content/content-v2.0.reference.json';
 import ms from '../i18n/ms.json';
 import ui from '../i18n/ui.json';
 export { content, ms };

@@ -33,3 +33,8 @@ See qa/v7-results.json for recorded observations. Older QA scripts/reports are h
 
 ## V7.1 branding verification
 Production build and static checks passed. Chromium fixture with embedded local resources: branding and header layout passed 20/20 checks (10 widths including the eight original targets and 901/950px, two languages). No document overflow, logo/control overlap, desktop nav overlap, missing brand images or JavaScript page errors. PNG dimensions and multi-resolution ICO checked. Official JSON and hero kite SVG unchanged from V7. These are targeted branding checks, not a new live-site Lighthouse audit. Browser tab appearance after deployment and browser caching remain to be verified.
+
+
+## Final organiser brief update (v2.1, 26 November 2026)
+
+The earlier responsive and interaction reports below/above describe the previous content release. This update preserves the design, changes the festival wording and competition label, adds placeholder social anchors, and uses read-only fictional name/email values for the mock forms. See `qa/FINAL_CONTENT_CHECK.md` for current verification. Live Lighthouse remains pending.

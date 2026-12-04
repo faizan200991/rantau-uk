@@ -1,0 +1,74 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "english_malay_layout": "pass",
+    "sample_form": "pass",
+    "errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "english_malay_layout": "pass",
+    "sample_form": "pass",
+    "errors": []
+  },
+  {
+    "viewport": [
+      430,
+      932
+    ],
+    "english_malay_layout": "pass",
+    "sample_form": "pass",
+    "errors": []
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "english_malay_layout": "pass",
+    "sample_form": "pass",
+    "errors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "english_malay_layout": "pass",
+    "sample_form": "pass",
+    "errors": []
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "english_malay_layout": "pass",
+    "sample_form": "pass",
+    "errors": []
+  },
+  {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "english_malay_layout": "pass",
+    "sample_form": "pass",
+    "errors": []
+  },
+  {
+    "viewport": [
+      2560,
+      1440
+    ],
+    "english_malay_layout": "pass",
+    "sample_form": "pass",
+    "errors": []
+  }
+]

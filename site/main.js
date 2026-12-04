@@ -262,3 +262,6 @@ addEventListener('scroll',scheduleNav,{passive:true});addEventListener('resize',
 team?.addEventListener('toggle',scheduleNav);
 currentNav();
 export {};
+
+// Fictional social placeholders must not navigate to real accounts or jump the page.
+$$('[data-demo-social]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
