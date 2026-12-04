@@ -66,6 +66,8 @@ function pick(key) {
     const src = document.querySelector(`button[data-chapter="${key}"] .lbl`);
     if (status && src)
         status.innerHTML = src.innerHTML;
+    const region = document.getElementById('journey-region');
+    if(region){ region.value=key; updateRegionStatus(); }
 }
 $$('[data-chapter]').forEach((el) => {
     el.addEventListener('click', () => pick(el.dataset.chapter));
@@ -173,7 +175,8 @@ let auto = true, activeScene = -1, manual = 0.5, raf = 0;
 let px = 0, py = 0, vx = 0, vy = 0;
 const clamp01 = (n) => Math.max(0, Math.min(1, n));
 const ease = (n) => { const t = clamp01(n); return t * t * (3 - 2 * t); };
-const motion = () => wide.matches && !reduced.matches;
+let still = false, autoBeforeStill = true;
+const motion = () => wide.matches && !reduced.matches && !still;
 const kl = hero?.querySelector('.kl'), lon = hero?.querySelector('.lon'), journey = hero?.querySelector('.journey');
 const flight = hero?.querySelector('.wau-flight'), kite = hero?.querySelector('.wau');
 const path = hero?.querySelector('.trail-active');
@@ -223,10 +226,20 @@ function updateHero() {
         activeScene = next;
         sceneButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === next)));
     }
-    autoButton?.setAttribute('aria-pressed', String(auto));
+    autoButton?.setAttribute('aria-pressed', String(auto && motion()));
     if (motion() && Math.abs(px - vx) + Math.abs(py - vy) > .03)
         schedule();
 }
+const stillButton = document.querySelector('[data-motion-toggle]');
+function syncMotion(){
+    html.classList.toggle('still-mode', still || reduced.matches || !wide.matches);
+    if(stillButton){
+        stillButton.setAttribute('aria-pressed',String(still || reduced.matches || !wide.matches));
+        stillButton.disabled = reduced.matches || !wide.matches;
+    }
+    if(autoButton) autoButton.disabled = !motion();
+}
+stillButton?.addEventListener('click',()=>{if(!still){autoBeforeStill=auto;still=true;auto=false;manual=activeScene<0?.5:activeScene/2;}else{still=false;auto=autoBeforeStill;}syncMotion();schedule();});
 function schedule() { if (!raf)
     raf = requestAnimationFrame(() => { raf = 0; updateHero(); }); }
 if (hero) {
@@ -241,8 +254,9 @@ if (hero) {
     hero.addEventListener('pointerleave', () => { px = py = 0; schedule(); });
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', schedule, { passive: true });
-    reduced.addEventListener('change', schedule);
-    wide.addEventListener('change', schedule);
+    reduced.addEventListener('change', () => { syncMotion(); schedule(); });
+    wide.addEventListener('change', () => { syncMotion(); schedule(); });
+    syncMotion();
     // Keep the enhancement functional without GSAP or WebGL; no pinned sections or scroll interception.
     updateHero();
 }
@@ -265,3 +279,84 @@ export {};
 
 // Fictional social placeholders must not navigate to real accounts or jump the page.
 $$('[data-demo-social]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+/* Visitor discovery: the chapter map and region selector share one state. */
+const discovery = document.getElementById('find-rantau');
+const regionSelect = document.getElementById('journey-region');
+const regionStatus = document.getElementById('journey-region-status');
+const textFor = (el) => (el?.querySelector(html.lang === 'ms' ? '.t-ms' : '.t-en')?.textContent || el?.textContent || '').trim();
+function updateRegionStatus(){
+    if(!regionSelect || !regionStatus) return;
+    const name=regionSelect.selectedOptions[0]?.textContent.trim() || '';
+    const link=document.getElementById('journey-region-link'); if(link){link.hidden=!regionSelect.value;link.textContent=html.lang==='ms'?`Lihat ${name} pada peta`:`View ${name} on the map`; }
+    regionStatus.textContent = regionSelect.value ? (html.lang==='ms' ? `Wilayah pilihan: ${name}. Pilih pautan di bawah untuk langkah seterusnya.` : `Your selected region: ${name}. Use the recommendations below to take your next step.`) : '';
+}
+function chooseProfile(){
+    const v = document.querySelector('input[name="journey-profile"]:checked')?.value || 'new';
+    $$('[data-profile]').forEach(x => x.hidden=x.dataset.profile!==v);
+}
+$$('input[name="journey-profile"]').forEach(x=>x.addEventListener('change',chooseProfile));
+regionSelect?.addEventListener('change',()=>{
+    if(regionSelect.value) pick(regionSelect.value);
+    else { $$('[data-chapter]').forEach(el=>el.setAttribute('aria-pressed','false')); if(status)status.textContent=''; updateRegionStatus(); }
+});
+document.querySelector('[data-open-discovery]')?.addEventListener('click',()=>{discovery.open=true;discovery.querySelector('summary').focus();});
+chooseProfile();updateRegionStatus();
+function openLinkedDetails(){if(location.hash==='#involvement')document.getElementById('involvement').open=true;if(location.hash==='#find-rantau')discovery.open=true;}
+addEventListener('hashchange',openLinkedDetails);openLinkedDetails();
+// Direct history links open their milestone before native anchor navigation.
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a)return;
+    const i=historyItems.findIndex(x=>a.hash==='#'+x.id); if(i>=0&&!a.closest('.yrs'))selectHistory(i);
+    if(a.hash==='#involvement')document.getElementById('involvement').open=true;
+    if(a.hash==='#find-rantau'){discovery.open=true;requestAnimationFrame(()=>discovery.querySelector('summary').focus({preventScroll:true}));}
+    if(a.hash==='#map-h'){const k=regionSelect?.value;if(k){const target=document.querySelector(`button[data-chapter="${k}"]`);if(target){e.preventDefault();target.focus();target.scrollIntoView({block:'center'});}}}
+});
+/* Festival itinerary uses the existing programme and ticket state, not a second price list. */
+const plan=document.getElementById('weekend-plan');
+const planPreview=document.getElementById('plan-preview');
+const planFeedback=document.getElementById('plan-feedback');
+const copyFallback=document.getElementById('copy-fallback');
+const copyText=document.getElementById('plan-copy-text');
+const activities=$$('[data-activity]');
+const ticketInputs=$$('#calc input[data-price]');
+function makePlan(){
+    const ms=html.lang==='ms';
+    const lines=[ms?'PELAN FESTIVAL SAYA — DEMO FIKSYEN':'MY FESTIVAL PLAN — FICTIONAL DEMO',document.getElementById('fest-h').textContent.trim(),textFor(document.querySelector('#festival .meta strong'))+(ms?' · Waktu UK (Europe/London)':' · UK time (Europe/London)'),textFor(document.querySelector('#festival .meta>span:last-child')),''];
+    let count=0;
+    $$('#programme .panel').forEach(panel=>{
+        const picked=$$('[data-activity]:checked',panel);
+        if(picked.length){lines.push(textFor(panel.querySelector('.daytitle')));picked.forEach(x=>{const li=x.closest('li');lines.push(li.querySelector('time').textContent.trim()+' — '+textFor(li.querySelector('[id^="activity-"]')));count++;});lines.push('');}
+    });
+    if(!count)lines.push(ms?'Tiada aktiviti dipilih.':'No activities selected.','');
+    lines.push(ms?'Anggaran tiket':'Ticket estimate');
+    let total=0;let tickets=0;
+    ticketInputs.forEach(i=>{const n=i.disabled?0:Math.max(0,Math.min(20,Math.floor(Number(i.value)||0))); if(!n)return; const price=Number(i.dataset.price);tickets+=n;total+=n*price;lines.push(`${n} × ${textFor(document.querySelector(`label[for="${i.id}"]`))} — £${n*price}`);});
+    if(!tickets)lines.push(ms?'Tiada tiket dipilih.':'No tickets selected.');
+    lines.push((ms?'Anggaran jumlah: ':'Estimated total: ')+`£${total}`,'',ms?'Anggaran sahaja. Tiada tempahan atau bayaran dibuat.':'Estimate only. No booking or payment is made.',ms?'Kuantiti tidak menjamin kemasukan kedua-dua hari.':'Quantities do not automatically cover admission on both days.');
+    if(planPreview)planPreview.textContent=lines.join('\n');
+    if(copyText)copyText.value=lines.join('\n');
+    const countNode=document.getElementById('plan-count');if(countNode)countNode.textContent=String(count);
+    document.getElementById('plan-estimate').textContent=`£${total}`;document.getElementById('plan-saved').textContent=String(count);document.getElementById('plan-ticket-count').textContent=String(tickets);
+    return lines.join('\n');
+}
+function refreshPlan(){makePlan();if(planFeedback)planFeedback.textContent='';if(copyFallback)copyFallback.hidden=true;}
+activities.forEach(x=>x.addEventListener('change',refreshPlan));
+ticketInputs.forEach(x=>{x.addEventListener('input',refreshPlan);x.addEventListener('change',refreshPlan);});
+$$('#calc [data-step], #calc [data-ticket-reset]').forEach(b=>b.addEventListener('click',refreshPlan));
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{updateRegionStatus();refreshPlan();}));
+document.querySelector('[data-clear-activities]')?.addEventListener('click',()=>{activities.forEach(x=>x.checked=false);refreshPlan();});
+document.querySelector('[data-copy-plan]')?.addEventListener('click',async()=>{
+    const text=makePlan();
+    try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(text);planFeedback.textContent=html.lang==='ms'?'Pelan disalin.':'Plan copied.';}
+    catch{copyFallback.hidden=false;copyText.focus();copyText.select();planFeedback.textContent=html.lang==='ms'?'Salin teks terpilih secara manual.':'Clipboard unavailable. Copy the selected text manually.';}
+});
+document.querySelector('[data-print-plan]')?.addEventListener('click',()=>{makePlan();html.classList.add('print-plan');window.print();});
+addEventListener('afterprint',()=>html.classList.remove('print-plan'));
+refreshPlan();
+// Keep focused elements below the sticky header, including after mobile-menu reflow.
+const sticky=document.querySelector('header.site');
+if(sticky){const setHeaderHeight=()=>html.style.setProperty('--sticky-height',sticky.offsetHeight+'px');setHeaderHeight();if('ResizeObserver'in window)new ResizeObserver(setHeaderHeight).observe(sticky);}
+document.addEventListener('focusin',e=>{
+    const el=e.target;if(!(el instanceof HTMLElement)||el.closest('header.site')||el.classList.contains('skip'))return;
+    requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),top=sticky?.getBoundingClientRect().bottom||0;if(r.bottom>0&&r.top<top+4)window.scrollBy({top:r.top-top-12,behavior:'instant'});});
+});

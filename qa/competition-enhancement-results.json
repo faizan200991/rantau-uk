@@ -1,0 +1,266 @@
+{
+  "scope": "Production HTML with local images, CSS and scripts embedded in Chromium. HTTP navigation blocked; network delivery, CSP and Lighthouse not measured.",
+  "responsive": [
+    {
+      "viewport": "320x568",
+      "lang": "en",
+      "width": 320,
+      "height": 12159,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "320x568",
+      "lang": "ms",
+      "width": 320,
+      "height": 12590,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "390x844",
+      "lang": "en",
+      "width": 390,
+      "height": 11344,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "390x844",
+      "lang": "ms",
+      "width": 390,
+      "height": 11597,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "430x932",
+      "lang": "en",
+      "width": 430,
+      "height": 11224,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "430x932",
+      "lang": "ms",
+      "width": 430,
+      "height": 11290,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "768x1024",
+      "lang": "en",
+      "width": 768,
+      "height": 9144,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "768x1024",
+      "lang": "ms",
+      "width": 768,
+      "height": 9246,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "1024x768",
+      "lang": "en",
+      "width": 1024,
+      "height": 6847,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "1024x768",
+      "lang": "ms",
+      "width": 1024,
+      "height": 7013,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "1366x768",
+      "lang": "en",
+      "width": 1366,
+      "height": 7077,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "1366x768",
+      "lang": "ms",
+      "width": 1366,
+      "height": 7158,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "1920x1080",
+      "lang": "en",
+      "width": 1920,
+      "height": 7163,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "1920x1080",
+      "lang": "ms",
+      "width": 1920,
+      "height": 7211,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "2560x1440",
+      "lang": "en",
+      "width": 2560,
+      "height": 7163,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    },
+    {
+      "viewport": "2560x1440",
+      "lang": "ms",
+      "width": 2560,
+      "height": 7211,
+      "overflow": [],
+      "broken": 0,
+      "missingAnchors": []
+    }
+  ],
+  "functional": [
+    {
+      "viewport": "320x568",
+      "passed": true,
+      "all_profiles": true,
+      "region_sync": true,
+      "all_history": true,
+      "committee": true,
+      "both_programme_days_and_estimate": true,
+      "both_languages_expanded": true,
+      "all_demo_forms": true
+    },
+    {
+      "viewport": "390x844",
+      "passed": true,
+      "all_profiles": true,
+      "region_sync": true,
+      "all_history": true,
+      "committee": true,
+      "both_programme_days_and_estimate": true,
+      "both_languages_expanded": true,
+      "all_demo_forms": true
+    },
+    {
+      "viewport": "430x932",
+      "passed": true,
+      "all_profiles": true,
+      "region_sync": true,
+      "all_history": true,
+      "committee": true,
+      "both_programme_days_and_estimate": true,
+      "both_languages_expanded": true,
+      "all_demo_forms": true
+    },
+    {
+      "viewport": "768x1024",
+      "passed": true,
+      "all_profiles": true,
+      "region_sync": true,
+      "all_history": true,
+      "committee": true,
+      "both_programme_days_and_estimate": true,
+      "both_languages_expanded": true,
+      "all_demo_forms": true
+    },
+    {
+      "viewport": "1024x768",
+      "passed": true,
+      "all_profiles": true,
+      "region_sync": true,
+      "all_history": true,
+      "committee": true,
+      "both_programme_days_and_estimate": true,
+      "both_languages_expanded": true,
+      "all_demo_forms": true
+    },
+    {
+      "viewport": "1366x768",
+      "passed": true,
+      "all_profiles": true,
+      "region_sync": true,
+      "all_history": true,
+      "committee": true,
+      "both_programme_days_and_estimate": true,
+      "both_languages_expanded": true,
+      "all_demo_forms": true
+    },
+    {
+      "viewport": "1920x1080",
+      "passed": true,
+      "all_profiles": true,
+      "region_sync": true,
+      "all_history": true,
+      "committee": true,
+      "both_programme_days_and_estimate": true,
+      "both_languages_expanded": true,
+      "all_demo_forms": true
+    },
+    {
+      "viewport": "2560x1440",
+      "passed": true,
+      "all_profiles": true,
+      "region_sync": true,
+      "all_history": true,
+      "committee": true,
+      "both_programme_days_and_estimate": true,
+      "both_languages_expanded": true,
+      "all_demo_forms": true
+    }
+  ],
+  "keyboard": {
+    "skip_link": true,
+    "native_radio_arrows": true,
+    "map_enter": true,
+    "programme_arrow_and_space": true,
+    "ticket_enter": true
+  },
+  "fallback": {
+    "eight_history": true,
+    "eight_committee": true,
+    "both_programmes": true,
+    "four_discovery_paths": true
+  },
+  "motion": {
+    "manual_still": true,
+    "scene_in_still_mode": true,
+    "auto_resume": true,
+    "system_reduce": true
+  },
+  "print": {
+    "print_call_stub": true,
+    "print_media_isolation": true
+  },
+  "clipboard": {
+    "manual_fallback": true,
+    "mock_clipboard_path": true
+  }
+}

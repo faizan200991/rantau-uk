@@ -1,6 +1,6 @@
 {
   "name": "rantau-uk-final",
-  "version": "7.1.0",
+  "version": "8.0.0",
   "private": true,
   "type": "module",
   "description": "Dependency-free static deployment of the Rantau UK fictional community website.",

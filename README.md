@@ -31,13 +31,21 @@ All five mandatory sections remain within one landing page. Compact previews and
 
 | Section | Experience |
 | --- | --- |
-| Home | A cinematic introduction with Malaysia, Across Borders and Britain scenes; scroll-linked motion on supported desktop layouts and manual scene selection. |
-| **About** | The meaning of *merantau*, the organisation's story, five key facts and an interactive map linked to all seven regional chapters. |
+| Home | A cinematic introduction with Malaysia, Across Borders and Britain scenes; scroll-linked motion on supported desktop layouts and manual scene selection, plus a still-mode control. |
+| **About** | The meaning of *merantau*, the organisation's story, five key facts and an interactive map linked to all seven regional chapters and a guided visitor discovery experience. |
 | **History** | An exhibition of eight milestones from 1998 to 2026, with year selection and previous/next navigation. |
 | **Vision & Mission** | The official statements, four commitments and three values: Muhibbah, Gotong-royong and Hormat. |
 | **Committee** | A compact leadership preview and an expandable gallery of eight fictional committee members, with biographies and quotes. |
-| **Flagship Event** | Festival Rantau 2027, including all five activities, the two-day programme, event statistics and a demo ticket planner. |
-| Get involved | Membership, volunteering and stall application demonstrations alongside fictional community testimonials. |
+| **Flagship Event** | Festival Rantau 2027, including all five activities, the two-day programme, event statistics and a demo ticket planner and personal multi-day itinerary. |
+| Get involved | Membership, volunteering and stall application demonstrations alongside fictional community testimonials and additional participation opportunities. |
+
+### Find your Rantau — community discovery
+
+A first-time visitor may not know where to begin. The personalised discovery panel provides four task-oriented routes: new to the UK, living in the UK, visiting the festival and ready to contribute. Choosing a region synchronises the map, chapter list and region selector; recommendations lead directly to relevant existing content. The hero includes a shortcut to this compact panel. No account, real location detection, or personal data is requested.
+
+| Desktop discovery panel | Mobile discovery panel |
+| :---: | :---: |
+| [![Personalised discovery with Scotland selected and practical recommendations](docs/screenshots/discovery-1366.webp)](docs/screenshots/discovery-1366.webp) | [![Mobile visitor profile and regional recommendations](docs/screenshots/discovery-390.webp)](docs/screenshots/discovery-390.webp) |
 
 ### Explore the network
 
@@ -60,6 +68,13 @@ All five mandatory sections remain within one landing page. Compact previews and
 | [![Festival Rantau 2027 overview and illustrative festival imagery](docs/screenshots/06-festival.webp)](docs/screenshots/06-festival.webp) | [![Two-day programme and ticket estimator with quantity controls](docs/screenshots/07-planner.webp)](docs/screenshots/07-planner.webp) |
 
 The ticket planner uses the supplied prices (£8 early bird, £12 standard day pass, £30 family pass, free for under-12s), integer quantity controls and a London-time early-bird deadline. It estimates costs only; no booking or payment is processed.
+
+Visitors can save activities across both programme days, retain selections while switching languages and days, and review their own itinerary and estimated ticket total. Copy the plan or print it using the browser's print dialog (including Save as PDF where supported). The estimate does not imply automatic admission for both days. No data is sent or stored.
+
+[![Personal festival itinerary and ticket summary](docs/screenshots/plan-1366.webp)](docs/screenshots/plan-1366.webp)
+
+[Mobile itinerary preview](docs/screenshots/plan-390.webp)
+
 
 ### Find your people
 
@@ -86,13 +101,13 @@ The participation area offers three ways to explore getting involved. Form valid
 
 The layout adapts to phones, tablets, laptops and large desktops. Navigation becomes a compact mobile menu, content grids reflow, and the hero uses lighter motion on smaller screens. English is the primary language under the final organiser brief (v2.1, 26 November 2026); the optional Bahasa Melayu translation is a project enhancement. The EN/BM control switches the language without rebuilding the page, preserves form state and remembers the chosen language when browser storage is available.
 
-*Screenshots in this README are actual Chromium renders of the included website, captured with local resources embedded and reduced motion enabled. They are not generated UI mockups or screenshots of a live deployment. The participation screenshot reflects the final sample-only demo form; the other screenshots show the same design before minor final wording updates. Click any gallery image to inspect the original capture.*
+*Screenshots in this README are actual Chromium renders of the included website, captured with local resources embedded and reduced motion enabled. They are not generated UI mockups or screenshots of a live deployment. The captures reflect the current competition enhancement, including the new discovery panel and itinerary. Four component captures are cropped from the real rendered controls. Click any gallery image to inspect the original capture.*
 
 ## Design and engineering
 
 ### Visual identity
 
-The design combines contemporary editorial typography with Malaysian cultural motifs. Midnight navy, warm ivory, heritage gold and crimson form the core palette. The original wau-inspired brand mark is shared by the navigation, footer and favicon; the more detailed kite artwork belongs to the cinematic hero.
+The design combines contemporary editorial typography with Malaysian cultural motifs. Midnight navy, warm ivory, heritage gold and crimson form the core palette. The original wau-inspired brand mark is shared by the navigation, footer and favicon; the more detailed kite artwork belongs to the cinematic hero. Original songket-inspired SVG geometry adds a subtle woven detail to History and Vision & Mission.
 
 The photography-style scenes and committee portraits are AI-generated illustrations of fictional people and events. The historical network map is a schematic illustration. No real BPN logo or government crest is used.
 
@@ -102,7 +117,7 @@ The photography-style scenes and committee portraits are AI-generated illustrati
 | --- | --- |
 | HTML5 | Semantic, pre-rendered single-page content and accessible native controls. |
 | CSS3 | Responsive layout, design tokens, bilingual visibility, perspective transforms and reduced-motion styles. |
-| Native JavaScript (ES modules) | Scene motion, section navigation, chapter selection, history, committee, programme, ticket calculation and demo forms. |
+| Native JavaScript (ES modules) | Scene motion and still mode, navigation, regional discovery, history, committee, programme, ticket calculation, itinerary and demo forms. |
 | SVG, WebP, PNG & ICO | Original brand assets, responsive local imagery, illustrations and browser icons. |
 | Node.js & npm | Lightweight local server, static validation and production build; no third-party npm dependencies in the deployable project. |
 | JSON | Final, unchanged organiser content (v2.1) used as the source reference for the static page. |
@@ -132,9 +147,9 @@ The final brief requires English, fictional notices, mock-only interactions, no 
 | --- | :---: | --- |
 | Visual design & creativity | 25% | Original wau branding, cinematic storytelling, cultural imagery and consistent typography. |
 | UX & navigation | 20% | Sticky section navigation, bilingual controls, compact previews and mobile-first adaptations. |
-| Functionality & responsiveness | 20% | Interactive map, history, committee, programme, ticket controls and demo forms. |
+| Functionality & responsiveness | 20% | Interactive map, guided visitor discovery, history, committee, multi-day itinerary, ticket controls and demo forms. |
 | Brief requirements & content | 20% | All five mandatory sections, original JSON preserved and visible fictional-content notices. |
-| Website performance (Lighthouse) | 15% | Static delivery, compressed local assets, responsive image sources, minimal JavaScript and no runtime framework dependency. |
+| Website performance (Lighthouse) | 15% | Static delivery, compressed local assets, responsive image sources, minimal JavaScript, media-aware hero preloads and no runtime framework dependency. |
 
 ## Getting started
 
@@ -151,7 +166,7 @@ Open **http://localhost:4321/** in your browser.
 | --- | --- |
 | `npm ci` | Initialise the locked, dependency-free root project. |
 | `npm run dev` | Serve the editable `site/` directory locally. |
-| `npm run check` | Validate the original JSON, required sections, referenced assets and root dependency manifest. |
+| `npm run check` | Validate the locked JSON, 237 field/structure assertions, referenced assets and root dependency manifest. |
 | `npm run build` | Run static validation and produce `dist/`. |
 | `npm run preview` | Preview the generated production site. |
 
@@ -163,6 +178,7 @@ For production preview, stop the development server first (`Ctrl+C`), or specify
 rantau-uk/
 ├── README.md             # Project introduction and guide
 ├── content.json          # Final organiser content v2.1 (unchanged)
+├── MAINTAINERS.md        # Content mapping and future adoption guide
 ├── site/                 # Editable, deployable website
 │   ├── index.html        # Static bilingual landing page
 │   ├── styles.css        # Design system, layout and motion
@@ -179,7 +195,7 @@ rantau-uk/
 └── vercel.json           # Static deployment and security headers
 ```
 
-**Maintenance:** Edit `site/` for website changes. The final v2.1 JSON is preserved as the competition reference, not dynamically consumed by the static build. Changing it or the archived Astro templates alone will not regenerate the landing page. The Astro archive retains its legacy v2.0 schema separately and contains an older dependency tree and is not an independently verified framework build; update and audit it before any future use.
+**Maintenance:** Edit `site/` for website changes. The final v2.1 JSON is preserved as the competition reference, not dynamically consumed by the static build. Changing it or the archived Astro templates alone will not regenerate the landing page. See [MAINTAINERS.md](MAINTAINERS.md) for a detailed future adoption and maintenance guide. The Astro archive retains its legacy v2.0 schema separately and contains an older dependency tree and is not an independently verified framework build; update and audit it before any future use.
 
 ## Deployment
 
@@ -201,42 +217,40 @@ After deployment, open the public URL and verify navigation, assets, mobile layo
 
 ## Quality assurance
 
-The [final content verification](qa/FINAL_CONTENT_CHECK.md) records the latest v2.1 compliance and targeted browser checks.
+Tests are based on the final production HTML, with local resources embedded in Chromium. Full details and limitations are recorded in [TESTING.md](TESTING.md).
 
-Before the final content-only update, the project recorded full-page Chromium checks across eight resolutions in English and Bahasa Melayu, plus targeted branding checks at two additional tablet widths. The static production build also passed after applying the final organiser content.
-
-| Verification | Recorded result |
+| Verification | Measured result |
 | --- | --- |
-| Production build and static validation | Passed |
-| Full-page responsive checks | 16/16 (previous full checks; repeated targeted layout checks after final content update) |
-| Functional test suites | 8/8 previously recorded viewport suites; final sample membership form checked at all eight widths |
-| Targeted responsive branding checks | 20/20 (ten viewports, two languages) |
-| Final organiser JSON v2.1 | Byte-for-byte preserved |
-| Third-party root npm dependencies | 0 |
-| Root offline npm audit | 0 reported vulnerabilities |
-| Live-site Lighthouse & network verification | Pending deployment |
+| Static content consistency | 237 field/structure assertions passed; organiser JSON byte-for-byte identical |
+| Production build | Passed |
+| Responsive layouts | 16/16 (eight viewports × two languages) |
+| Functional regression | 8/8 viewport suites; new and existing interactions tested |
+| Keyboard and focus | Targeted keyboard activation passed; 94 mobile and 100 desktop focus positions traversed, none wholly obscured by sticky header |
+| Accessible control names | No unnamed controls in the tested Chromium accessibility trees |
+| Solid-background text contrast | 311 mobile and 317 desktop eligible samples; none below AA threshold in that limited scan |
+| Copy/print and no-JS | Manual copy fallback, mocked clipboard, print-media isolation and required no-JS content passed |
+| Root deployment npm dependencies | 0 third-party packages |
+| Live Lighthouse and network | **Pending** — no scores claimed |
 
 <details>
-<summary><strong>Responsive test matrix</strong></summary>
+<summary><strong>Responsive matrix</strong></summary>
 
-| Device class | Viewport | English | Bahasa Melayu |
-| --- | --- | :---: | :---: |
-| Small mobile | 320 × 568 | Pass | Pass |
-| Mobile | 390 × 844 | Pass | Pass |
-| Large mobile | 430 × 932 | Pass | Pass |
-| Tablet portrait | 768 × 1024 | Pass | Pass |
-| Tablet landscape | 1024 × 768 | Pass | Pass |
-| Laptop | 1366 × 768 | Pass | Pass |
-| Desktop | 1920 × 1080 | Pass | Pass |
-| Large desktop | 2560 × 1440 | Pass | Pass |
+| Viewport | English | Bahasa Melayu | Functional suite |
+| --- | :---: | :---: | :---: |
+| 320 × 568 | Pass | Pass | Pass |
+| 390 × 844 | Pass | Pass | Pass |
+| 430 × 932 | Pass | Pass | Pass |
+| 768 × 1024 | Pass | Pass | Pass |
+| 1024 × 768 | Pass | Pass | Pass |
+| 1366 × 768 | Pass | Pass | Pass |
+| 1920 × 1080 | Pass | Pass | Pass |
+| 2560 × 1440 | Pass | Pass | Pass |
 
 </details>
 
-The recorded pre-content-update tests cover map selection, all history views, committee expansion and biographies, programme tabs, ticket calculation and reset, demo forms and navigation. The browser checks used embedded local resources because HTTP navigation was restricted; they do not establish live delivery, CSP enforcement, network performance or compatibility with every browser. The root offline audit is not a security audit of the archived Astro project.
+The browser fixture does not establish network delivery, actual `srcset` selection, CSP enforcement, real clipboard/print output, cross-browser behavior or comprehensive WCAG 2.2 AA conformance. The targeted accessibility review excludes photographic backgrounds and is not a screen-reader user trial. Live Lighthouse could not run in the available environment. The published site must be measured using [the Lighthouse procedure](qa/LIGHTHOUSE.md).
 
-**Lighthouse:** No measured Lighthouse scores are claimed. Once the site is hosted, run Chrome DevTools → Lighthouse for both Mobile and Desktop with Performance, Accessibility, Best Practices and SEO enabled. See the [Lighthouse verification notes](qa/LIGHTHOUSE.md).
-
-Additional documentation: [Testing report](TESTING.md) · [Asset manifest](ASSET_MANIFEST.md) · [Asset provenance and usage](ASSET_LICENCES.md) · [AI usage](AI_USAGE.md).
+[Measured browser results](qa/competition-enhancement-results.json) · [Accessibility observations](qa/accessibility-observations.json) · [Reproduce the checks](qa/REPRODUCE.md) · [Maintainer guide](MAINTAINERS.md) · [Asset manifest](ASSET_MANIFEST.md) · [Asset provenance](ASSET_LICENCES.md) · [AI usage](AI_USAGE.md).
 
 ## AI-assisted development
 

@@ -49,3 +49,6 @@ SVG assets: hero-kl-illustration.svg, hero-london-illustration.svg, history-2006
 
 ## V7.1 identity
 `site/assets/brand-mark.svg`: dedicated transparent wau emblem. `site/favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png`: matching browser/device icons. Original `wau-bulan.svg` retained for the hero.
+
+## Final woven detail
+`site/assets/songket-thread.svg`: original 192×24 scalable geometric SVG inspired by songket; used as a small decorative divider in History and Vision & Mission. Existing visual identity and original imagery retained. README screenshots live under `docs/screenshots/`, outside the deployable `site/` directory.

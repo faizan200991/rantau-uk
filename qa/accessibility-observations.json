@@ -1,0 +1,20 @@
+{
+  "390x844": {
+    "tab_stops": 94,
+    "wholly_hidden_under_header": [],
+    "unnamed_accessible_controls": [],
+    "solid_text_contrast": {
+      "tested": 311,
+      "bad": []
+    }
+  },
+  "1366x768": {
+    "tab_stops": 100,
+    "wholly_hidden_under_header": [],
+    "unnamed_accessible_controls": [],
+    "solid_text_contrast": {
+      "tested": 317,
+      "bad": []
+    }
+  }
+}

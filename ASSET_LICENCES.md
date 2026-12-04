@@ -17,3 +17,5 @@ AI-generated artwork is subject to applicable generation-service terms and right
 
 ## V7.1 brand assets
 Original hand-authored SVG geometry, AI-assisted by ChatGPT, 2026-12-04; PNG/ICO raster derivatives of the same mark. No third-party branding or official crest used.
+
+`site/assets/songket-thread.svg`: original AI-assisted, hand-authored repeating geometric artwork for this project (4 December 2026). No copied textile photo, third-party emblem or claimed official symbolism. Documentation screenshots are actual renders of the static website (not generated website mockups).

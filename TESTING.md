@@ -1,40 +1,48 @@
-# V7 testing report
+# Quality assurance — final competition release
 
-Complete production HTML with local CSS, JavaScript and image assets embedded in Chromium; HTTP navigation blocked, CSP and network delivery not measured.
+## Scope
 
-## Responsive results
+Production HTML with local images, CSS and scripts embedded in Chromium. HTTP navigation blocked; network delivery, CSP and Lighthouse not measured.
 
-| Viewport | EN | BM | V6 height (EN) | V7 height (EN) | Reduction |
-|---|---|---|---:|---:|---:|
-| 320x568 | Pass | Pass | 19571 px | 11632 px | 40.6% |
-| 390x844 | Pass | Pass | 19551 px | 10841 px | 44.6% |
-| 430x932 | Pass | Pass | 19614 px | 10652 px | 45.7% |
-| 768x1024 | Pass | Pass | 12247 px | 8558 px | 30.1% |
-| 1024x768 | Pass | Pass | 10751 px | 6560 px | 39.0% |
-| 1366x768 | Pass | Pass | 10029 px | 6789 px | 32.3% |
-| 1920x1080 | Pass | Pass | 10216 px | 6920 px | 32.3% |
-| 2560x1440 | Pass | Pass | 10216 px | 6920 px | 32.3% |
+## Responsive regression
 
-Heights measured with committee gallery collapsed, default history milestone, reduced motion and English content. Expanded gallery intentionally increases height.
+| Viewport | English | Malay | Default page height (EN) | Functional suite |
+| --- | :---: | :---: | ---: | :---: |
+| 320x568 | Pass | Pass | 12,159 px | Pass |
+| 390x844 | Pass | Pass | 11,344 px | Pass |
+| 430x932 | Pass | Pass | 11,224 px | Pass |
+| 768x1024 | Pass | Pass | 9,144 px | Pass |
+| 1024x768 | Pass | Pass | 6,847 px | Pass |
+| 1366x768 | Pass | Pass | 7,077 px | Pass |
+| 1920x1080 | Pass | Pass | 7,163 px | Pass |
+| 2560x1440 | Pass | Pass | 7,163 px | Pass |
 
-## Functional results
+**16/16 default layout checks and 8/8 functional viewport suites passed.** The expanded discovery and itinerary were also checked for overflow in both languages. Each viewport suite verifies the four discovery profiles, map/region sync, all eight history views, committee expansion/biography, selections on both programme days, £42 combined test estimate, activity/ticket reset, translated itinerary, three sample-only demo forms and mobile menu/Escape when applicable. No JavaScript page errors, missing fragment targets, visible broken images or detected horizontal layout overflow in the checked states.
 
-All eight viewports passed: history year buttons and previous/next; all eight history views; committee navigation and biography expansion; expanded committee layout in EN and BM; map selection; programme tabs; ticket plus/minus, fractional quantity normalisation and reset; participation choice and preserved inputs; demo form confirmation.
+## Accessibility and interaction review
 
-No-JavaScript fallback passed: all eight history milestones visible, full committee accessible through native details, both programme days visible. Desktop motion test passed manual scene selection, auto scroll control, and absence of progress indicator.
+Targeted review using [WCAG 2.2](https://www.w3.org/TR/WCAG22/): 1.3.1 semantics, 1.4.3 contrast, 2.1.1 keyboard, 2.4.1 bypass blocks, 2.4.7 visible focus, 2.4.11 focus not obscured, 2.5.3 label in name, 2.5.8 target size, 3.1.1/3.1.2 language and 4.1.2 names/roles/states. Not a full WCAG conformance audit.
 
-Original JSON byte comparison against supplied content.json and archived Astro JSON: identical. HTML IDs unique. V6-to-V7 English section spans compared: all official section content retained; only illustrative captions changed. Static production build and install passed.
+| Viewport | Focus positions traversed | Wholly obscured by sticky header | Unnamed controls in AX tree | Eligible solid-text contrast samples below AA threshold |
+| --- | ---: | ---: | ---: | ---: |
+| 390x844 | 94 | 0 | 0 | 0 / 311 |
+| 1366x768 | 100 | 0 | 0 | 0 / 317 |
 
-## Limits
+- Focusable native buttons, labelled radio/checkbox controls, native details, the existing skip link and tab keyboard handling are retained. The sticky header height informs scroll offset; focus correction prevents complete obscuring. New controls generally use 44px hit areas or larger wrappers; map has an accessible chapter list. No exhaustive all-target geometry or image-background contrast audit was performed.
+- Keyboard activation: skip link, radio arrow navigation, SVG map Enter, programme arrow keys and activity Space, ticket increment Enter and itinerary details Enter passed. Mobile menu Escape tested.
+- Motion: manually enabling still mode, selecting a scene in still mode, auto scroll resume and simulated system reduced-motion preference passed.
+- Clipboard: manual fallback with selected read-only text passed; success path tested with a mocked Clipboard API. Actual HTTPS system clipboard has not been verified.
+- Printing: the handler invoked a stubbed print function and print media showed the plan while hiding the unrelated page. Real printer dialog and Save as PDF output not verified.
+- JavaScript-disabled fallback: all eight milestones, all eight committee members through native details, both programme days and all four recommendation paths remain accessible.
+- No screen reader or assistive-device user trial, comprehensive contrast over photographs, browser zoom audit, or cross-browser certification completed.
 
-No live HTTP navigation, no actual Vercel delivery, no Lighthouse measurement. Embedded fixture bypasses CSP and network timing; responsive image srcset selection was not tested. Chromium only, not Safari or real mobile hardware. The old Astro source is archival, not an updated V7 framework project.
+## Content and build
 
-See qa/v7-results.json for recorded observations. Older QA scripts/reports are historical and not current verification.
+The root `content.json` is byte-for-byte identical to the supplied organiser v2.1 file (SHA-256 `b764e94d56e85457f4fcf57e004cf085c3039fc49a584467a9d10828aee888b3`). `npm run check` passed 237 field/structure assertions, including all display fields from mandatory sections and optional involvement/testimonials, official social placeholders, date metadata and ticket calculation values. Image prompt metadata and optional design suggestions are retained in the JSON, not rendered as required copy. Production build passed. A deliberate 1998 milestone text mutation in a temporary copy was correctly rejected by the checker.
 
-## V7.1 branding verification
-Production build and static checks passed. Chromium fixture with embedded local resources: branding and header layout passed 20/20 checks (10 widths including the eight original targets and 901/950px, two languages). No document overflow, logo/control overlap, desktop nav overlap, missing brand images or JavaScript page errors. PNG dimensions and multi-resolution ICO checked. Official JSON and hero kite SVG unchanged from V7. These are targeted branding checks, not a new live-site Lighthouse audit. Browser tab appearance after deployment and browser caching remain to be verified.
+## Limits and evidence
 
-
-## Final organiser brief update (v2.1, 26 November 2026)
-
-The earlier responsive and interaction reports below/above describe the previous content release. This update preserves the design, changes the festival wording and competition label, adds placeholder social anchors, and uses read-only fictional name/email values for the mock forms. See `qa/FINAL_CONTENT_CHECK.md` for current verification. Live Lighthouse remains pending.
+- [Browser regression results](qa/competition-enhancement-results.json) and [accessibility observations](qa/accessibility-observations.json) are measured in Chromium with embedded local resources. The fixture bypasses network loading, responsive srcset selection and production CSP.
+- [Live Lighthouse verification](qa/LIGHTHOUSE.md) is outstanding. No public URL or actual scores were verified.
+- Root deployable manifest contains zero third-party packages. Archived Astro dependencies are not installed/audited as part of this release.
+- Earlier QA files are historical evidence, not current validation. Actual human usability testing remains optional and unperformed.
